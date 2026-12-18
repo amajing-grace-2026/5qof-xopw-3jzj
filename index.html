@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes Kepribadian: Melankolis, Sanguin, Koleris, Plegmatis</title>
+<meta name="description" content="Tes 20 soal untuk mengetahui kepribadian kamu: Melankolis, Sanguin, Koleris, atau Plegmatis, lengkap dengan penjelasan tiap jawaban.">
+<meta name="theme-color" content="#6366f1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --txt:#1f2937; --mut:#6b7280; --garis:#e5e7eb; --biru:#6366f1; --oranye:#f97316; --bg:#ffffff; --kartu:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 20px 0 8px; font-weight: 600; }
+  p { margin: 8px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .btn { display:inline-block; border:1px solid var(--garis); background:#fff; color:var(--txt); border-radius:10px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .btn.utama { background: var(--biru); border-color: var(--biru); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .masukan { border:1px solid var(--garis); border-radius:10px; padding:9px 12px; font-size:15px; font-family:inherit; width:100%; max-width:220px; }
+  .opsi { display:grid; gap:8px; margin-top:12px; }
+  .opsi button { text-align:left; border:1px solid var(--garis); background:#fff; border-radius:10px; padding:12px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .opsi button:hover { border-color: var(--biru); }
+  .opsi button.pilih { border:2px solid var(--biru); background:#eef2ff; }
+  .progres { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .progres i { display:block; height:100%; background: var(--biru); width:0; transition: width .2s; }
+  .bar { height: 10px; background: var(--garis); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display:block; height:100%; }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .nav { display:flex; justify-content:space-between; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .sembunyi { display:none !important; }
+  .tipe-baris { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .tipe-baris:last-child { border-bottom: 0; }
+  .tipe-baris .judul { display:flex; justify-content:space-between; gap:8px; font-weight:600; }
+  .tips { margin: 6px 0 0 18px; padding:0; }
+  .tips li { margin: 4px 0; }
+  .analisa { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+  .analisa:last-child { border-bottom: 0; }
+  .lencana { display:inline-block; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; color:#fff; }
+  .pilihan { font-size:14px; color:var(--txt); margin:4px 0; }
+  .catatan { font-size:14px; color:var(--txt); background:#fff; border-left:3px solid var(--biru); padding:8px 12px; margin:6px 0 0; border-radius:0 8px 8px 0; }
+  .ringkas { font-size:16px; }
+  .share { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; font-weight:600; text-decoration:none; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .slide img { width:100%; height:auto; display:block; border-radius:12px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:10px; }
+  .dots button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#cbd5e1; cursor:pointer; }
+  .dots button.on { background:var(--biru); }
+  .gelar { display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; margin-top:8px; }
+  .gelar div { font-size:12px; text-align:center; color:var(--mut); }
+  .gelar b { display:block; font-size:20px; color:var(--txt); }
+  footer { border-top: 1px solid var(--garis); margin-top: 32px; padding-top: 16px; padding-bottom: 32px; font-size: 14px; color: var(--mut); }
+  footer a { color: var(--biru); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--txt); color:#fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes Kepribadian kamu</h1>
+  <p class="mut">20 soal. Pilih jawaban yang paling sesuai dengan kebiasaanmu yang sebenarnya, bukan yang ingin kamu lakukan.</p>
+</header>
+
+<main>
+  <!-- layar awal -->
+  <section id="mulai" class="kartu">
+    <p>Tes ini mengelompokkan kepribadian kamu ke dalam empat tipe: <b>Sanguin</b>, <b>Koleris</b>, <b>Melankolis</b>, dan <b>Plegmatis</b>. Setiap jawaban kamu akan dijelaskan, jadi kamu tahu kenapa hasilnya seperti itu.</p>
+    <p class="mut">Tidak ada jawaban benar atau salah. Hasil hanya disimpan di perangkat ini. Tidak ada data yang dikirim ke server.</p>
+    <div class="nav">
+      <button class="btn utama" id="btnMulai">Mulai tes</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <input class="masukan" id="kodeCepat" type="text" autocomplete="off" placeholder="Kode lewati ke hasil">
+      <button class="btn" id="btnKode">Buka hasil</button>
+    </div>
+  </section>
+  <div class="kartu" style="padding:10px"><div class="carousel" id="kar1"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+  <!-- layar soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut">Pilih satu jawaban</span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- layar hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Kepribadian utamamu</div>
+      <div style="font-size:34px;font-weight:700;line-height:1.2" id="namaUtama"></div>
+      <p class="ringkas" id="ringkasUtama"></p>
+      <div class="mut" id="pendampingTeks"></div>
+    </div>
+
+    <h2>Seberapa kuat setiap tipe</h2>
+    <div class="kartu" id="daftarTipe"></div>
+
+    <h2>Tentang tipe kamu</h2>
+    <div class="kartu" id="detailUtama"></div>
+
+    <h2>Analisa jawabanmu</h2>
+    <p class="mut">Setiap jawaban punya penjelasan singkat. Tidak ada jawaban yang salah. Penjelasan ini hanya membantumu memahami pola pilihanmu.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak teman mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="padding:10px"><div class="carousel" id="kar2"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnSalin">Salin hasil</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>Tes ini adalah alat refleksi untuk mengenali kecenderungan, bukan diagnosis psikologis.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- data tipe ----------
+  // Kode: S = Sanguin, K = Koleris, M = Melankolis, P = Plegmatis
+  var TIPE = {
+    S: { nama: 'Sanguin', warna: '#f59e0b',
+      ringkas: 'Ceria, ramah, dan penuh energi. Kamu mudah membuat orang merasa nyaman dan suka suasana yang hidup.',
+      ciri: ['Ekspresif dan mudah bergaul', 'Spontan dan penuh ide', 'Senang dipuji dan diakui', 'Cepat bosan dengan rutinitas'],
+      kuat: 'Membawa semangat ke kelompok, mudah menarik orang lain, dan cepat bangkit setelah kecewa.',
+      perlu: 'Sering memulai banyak hal tapi tidak semuanya selesai, dan kadang kurang teliti pada detail.',
+      tips: ['Pilih tiga target utama minggu ini dan tulis di tempat yang sering kamu lihat.', 'Minta teman mengingatkan tenggatmu.', 'Sisihkan 15 menit tiap hari untuk merapikan tugas yang tertunda.'] },
+    K: { nama: 'Koleris', warna: '#ef4444',
+      ringkas: 'Tegas, berorientasi hasil, dan berani mengambil keputusan. Kamu suka memimpin dan membuat sesuatu terjadi.',
+      ciri: ['Cepat mengambil keputusan', 'Fokus pada target dan hasil', 'Berani menghadapi tantangan', 'Kurang sabar dengan proses yang lambat'],
+      kuat: 'Efektif saat ada target, mampu mengarahkan tim, dan tidak mudah menyerah.',
+      perlu: 'Bisa terasa keras atau mendominasi, dan kadang terburu-buru sebelum mendengar pendapat orang lain.',
+      tips: ['Sebelum memutuskan, tanyakan pendapat satu orang yang berbeda pandangan.', 'Latih diri mendengarkan sampai selesai tanpa memotong.', 'Beri apresiasi kecil pada kontribusi orang di timmu.'] },
+    M: { nama: 'Melankolis', warna: '#6366f1',
+      ringkas: 'Teliti, analitis, dan suka kerapian. Kamu ingin hasilnya benar, punya dasar yang kuat, dan bisa dipertanggungjawabkan.',
+      ciri: ['Teliti dan rapi', 'Suka data, aturan, dan standar', 'Mendalam dan setia dalam hubungan', 'Cenderung kritis pada diri sendiri'],
+      kuat: 'Hasil kerjamu akurat dan bisa diandalkan, dan kamu peka terhadap perasaan orang terdekat.',
+      perlu: 'Sering terlalu lama menimbang, dan bisa kecewa kalau sesuatu tidak sempurna.',
+      tips: ['Beri batas waktu untuk setiap tugas, lalu selesaikan versi yang sudah cukup baik.', 'Ingat, hasil 80% yang tepat waktu sering lebih berguna daripada 100% yang terlambat.', 'Berikan pujian untuk diri sendiri atas hal yang sudah berjalan.'] },
+    P: { nama: 'Plegmatis', warna: '#10b981',
+      ringkas: 'Tenang, sabar, dan mudah diajak bekerja sama. Kamu menjaga suasana tetap damai dan menjadi pendengar yang baik.',
+      ciri: ['Tenang dan tidak mudah panik', 'Pendengar yang baik', 'Suka keteraturan dan rutinitas', 'Cenderung menghindari konflik'],
+      kuat: 'Menjadi penengah yang adil, konsisten, dan dipercaya banyak orang.',
+      perlu: 'Sering menunda keputusan dan kurang berinisiatif, sehingga peluang bisa terlewat.',
+      tips: ['Ambil satu keputusan kecil setiap hari tanpa menunggu sempurna.', 'Latih menyampaikan pendapat dalam satu-dua kalimat singkat.', 'Tetapkan tenggat untuk keputusan yang sedang kamu tunda.'] }
+  };
+  var URUT_TIPE = ['S', 'K', 'M', 'P'];
+
+  // ---------- 20 soal ----------
+  // Tiap soal: [teks, [[teks pilihan, kode tipe, penjelasan], ...4]]
+  // Setiap pilihan mewakili satu tipe, jadi setiap soal menambah 1 poin ke satu tipe.
+  var SOAL = [
+    ['Saat berkumpul dengan teman baru, kamu biasanya?', [
+      ['Langsung menyapa semua orang dan bercerita dengan seru.', 'S', 'Kamu mudah membuka percakapan dan membuat suasana hidup. Itu ciri Sanguin.'],
+      ['Memimpin obrolan dan mengajak semua orang ikut acara.', 'K', 'Kamu suka mengambil peran aktif dan mengarahkan. Itu ciri Koleris.'],
+      ['Mengamati dulu, lalu bicara dengan satu atau dua orang yang kamu rasa cocok.', 'M', 'Kamu lebih memilih kenal orang secara mendalam daripada banyak sapaan. Itu ciri Melankolis.'],
+      ['Duduk santai, mendengarkan, dan ikut ketika diajak.', 'P', 'Kamu nyaman menjadi pendengar dan tidak memaksakan diri. Itu ciri Plegmatis.']]],
+    ['Dalam tugas kelompok, peranmu biasanya?', [
+      ['Penyemangat yang membuat suasana tetap seru.', 'S', 'Kamu menjaga semangat tim tetap tinggi. Itu ciri Sanguin.'],
+      ['Pemimpin yang membagi tugas dan memastikan semuanya selesai.', 'K', 'Kamu fokus pada hasil dan mengarahkan langkah berikutnya. Itu ciri Koleris.'],
+      ['Pemeriksa yang mengecek detail dan memastikan hasilnya rapi.', 'M', 'Kamu teliti dan tidak suka hal yang terlewat. Itu ciri Melankolis.'],
+      ['Pendukung yang mengerjakan bagian yang diminta tanpa banyak protes.', 'P', 'Kamu bekerja stabil dan membantu tim tetap damai. Itu ciri Plegmatis.']]],
+    ['Saat merencanakan liburan, kamu?', [
+      ['Spontan. Yang penting seru.', 'S', 'Kamu suka kejutan dan tidak terlalu kaku pada rencana. Itu ciri Sanguin.'],
+      ['Membuat rencana tegas dengan target yang jelas.', 'K', 'Kamu ingin hasilnya tercapai dan tidak membuang waktu. Itu ciri Koleris.'],
+      ['Membuat jadwal lengkap dengan catatan detail.', 'M', 'Kamu suka rencana yang terstruktur dan bisa diperiksa. Itu ciri Melankolis.'],
+      ['Ikut keputusan orang lain, asal semua senang.', 'P', 'Kamu mudah menyesuaikan diri dan menjaga kebersamaan. Itu ciri Plegmatis.']]],
+    ['Saat kamu marah atau kecewa, biasanya kamu?', [
+      ['Langsung mengungkapkannya, tapi cepat reda.', 'S', 'Kamu terbuka dengan perasaan dan cepat kembali ceria. Itu ciri Sanguin.'],
+      ['Bicara terus terang dan menuntut perbaikan.', 'K', 'Kamu langsung membahas masalah dan ingin ada tindakan. Itu ciri Koleris.'],
+      ['Memendamnya dan memikirkannya cukup lama.', 'M', 'Kamu memproses perasaan secara dalam dan sendirian. Itu ciri Melankolis.'],
+      ['Diam dan menghindar supaya suasana tidak memanas.', 'P', 'Kamu lebih memilih damai daripada berdebat. Itu ciri Plegmatis.']]],
+    ['Hal yang paling kamu hargai dalam pekerjaan?', [
+      ['Suasana yang menyenangkan dan pengakuan.', 'S', 'Kamu bekerja dengan baik saat merasa dihargai dan senang. Itu ciri Sanguin.'],
+      ['Hasil cepat dan kendali atas pekerjaan.', 'K', 'Kamu ingin pekerjaan bergerak maju dan berada di jalur yang benar. Itu ciri Koleris.'],
+      ['Kualitas dan ketepatan.', 'M', 'Kamu peduli pada mutu dan standar. Itu ciri Melankolis.'],
+      ['Stabilitas dan ketenangan.', 'P', 'Kamu nyaman dengan suasana yang tenang dan konsisten. Itu ciri Plegmatis.']]],
+    ['Ketika ada aturan baru di tempat kerja atau sekolah, kamu?', [
+      ['Ikut mencoba sambil bercanda.', 'S', 'Kamu mudah beradaptasi dengan gaya yang santai. Itu ciri Sanguin.'],
+      ['Mencari cara tercepat agar bisa segera berjalan.', 'K', 'Kamu fokus pada cara untuk bertindak. Itu ciri Koleris.'],
+      ['Membaca aturannya dengan teliti sebelum mengikuti.', 'M', 'Kamu ingin memahami dasarnya dulu. Itu ciri Melankolis.'],
+      ['Mengikuti perlahan, asal tidak merepotkan orang lain.', 'P', 'Kamu menerima perubahan dengan tenang. Itu ciri Plegmatis.']]],
+    ['Saat ada masalah mendadak, reaksi pertamamu?', [
+      ['Bicara dengan banyak orang untuk mencari dukungan.', 'S', 'Kamu mencari semangat dan teman untuk menghadapi masalah. Itu ciri Sanguin.'],
+      ['Langsung mengambil keputusan dan bertindak.', 'K', 'Kamu tidak suka berlama-lama saat ada masalah. Itu ciri Koleris.'],
+      ['Menganalisis penyebabnya dulu.', 'M', 'Kamu ingin tahu akar masalahnya sebelum bertindak. Itu ciri Melankolis.'],
+      ['Menjaga suasana tetap tenang dan menunggu situasi reda.', 'P', 'Kamu memilih tenang dan tidak terburu-buru. Itu ciri Plegmatis.']]],
+    ['Teman seperti apa yang paling kamu sukai?', [
+      ['Yang humoris dan suka mengajak bersenang-senang.', 'S', 'Kamu menikmati hubungan yang hangat dan penuh tawa. Itu ciri Sanguin.'],
+      ['Yang berani dan bisa diandalkan.', 'K', 'Kamu menghargai orang yang berani mengambil tanggung jawab. Itu ciri Koleris.'],
+      ['Yang setia dan bisa diajak berpikir serius.', 'M', 'Kamu menghargai hubungan yang dalam dan bermakna. Itu ciri Melankolis.'],
+      ['Yang sabar dan mau mendengarkan.', 'P', 'Kamu nyaman dengan orang yang pengertian dan tidak terburu-buru. Itu ciri Plegmatis.']]],
+    ['Saat harus mengambil keputusan besar, kamu?', [
+      ['Cepat, tapi sering berubah kalau ada ide baru.', 'S', 'Kamu terbuka pada ide baru dan mudah berganti arah. Itu ciri Sanguin.'],
+      ['Tegas. Setelah memutuskan, langsung jalan.', 'K', 'Kamu berani mengambil keputusan dan tidak ragu melaksanakannya. Itu ciri Koleris.'],
+      ['Menimbang banyak data sampai yakin.', 'M', 'Kamu tidak mau memutuskan tanpa dasar yang kuat. Itu ciri Melankolis.'],
+      ['Menunda dulu dan minta pendapat banyak orang.', 'P', 'Kamu ingin memastikan semua pihak setuju sebelum melangkah. Itu ciri Plegmatis.']]],
+    ['Bagaimana kondisi meja kerja atau kamarmu biasanya?', [
+      ['Penuh warna dan barang pribadi, sedikit berantakan.', 'S', 'Kamu suka suasana yang hidup dan ekspresif. Itu ciri Sanguin.'],
+      ['Rapi seperlunya, dengan fokus pada yang penting.', 'K', 'Kamu hanya menyimpan yang dibutuhkan untuk bergerak cepat. Itu ciri Koleris.'],
+      ['Tertata dengan sistem dan label yang jelas.', 'M', 'Kamu suka keteraturan yang bisa dicari dengan mudah. Itu ciri Melankolis.'],
+      ['Nyaman dan sederhana, dan jarang berubah.', 'P', 'Kamu menyukai kestabilan dan kebiasaan yang sama. Itu ciri Plegmatis.']]],
+    ['Saat menerima kritik, kamu?', [
+      ['Tersenyum dan langsung mencoba memperbaiki dengan semangat.', 'S', 'Kamu melihat kritik sebagai kesempatan untuk mencoba lagi. Itu ciri Sanguin.'],
+      ['Bertanya apa solusinya, bukan sekadar mendengar keluhannya.', 'K', 'Kamu langsung mencari tindakan. Itu ciri Koleris.'],
+      ['Menganalisis kritik itu dengan serius, kadang terlalu lama memikirkannya.', 'M', 'Kamu menilai kritik dengan teliti dan mendalam. Itu ciri Melankolis.'],
+      ['Menerimanya dengan tenang tanpa banyak respons.', 'P', 'Kamu menyimpan kritik dengan tenang dan tidak defensif. Itu ciri Plegmatis.']]],
+    ['Saat ada lomba atau target, kamu?', [
+      ['Semangat dan ingin tampil di depan.', 'S', 'Kamu menikmati sorotan dan tantangan yang seru. Itu ciri Sanguin.'],
+      ['Sangat ingin menang dan fokus pada hasil.', 'K', 'Kamu termotivasi oleh hasil dan kemenangan. Itu ciri Koleris.'],
+      ['Mempersiapkan diri dengan sangat matang.', 'M', 'Kamu ingin siap sebelum mulai. Itu ciri Melankolis.'],
+      ['Ikut sekadarnya, yang penting tidak tegang.', 'P', 'Kamu lebih suka suasana santai daripada tekanan. Itu ciri Plegmatis.']]],
+    ['Saat bekerja sama dengan orang lain, kamu?', [
+      ['Cepat akrab dan mengajak kerja sama dengan gaya santai.', 'S', 'Kamu membangun hubungan dengan cepat dan hangat. Itu ciri Sanguin.'],
+      ['Mengarahkan supaya pekerjaan cepat selesai.', 'K', 'Kamu mengambil kendali agar tujuan tercapai. Itu ciri Koleris.'],
+      ['Menjaga standar kualitas tinggi, kadang menuntut.', 'M', 'Kamu ingin hasil bersama juga sesuai standar. Itu ciri Melankolis.'],
+      ['Menjadi penengah dan menjaga suasana tetap harmonis.', 'P', 'Kamu suka menjaga kerukunan tim. Itu ciri Plegmatis.']]],
+    ['Kamu lebih suka aktivitas yang?', [
+      ['Ramai dan banyak orang.', 'S', 'Kamu berenergi saat berada di tengah orang. Itu ciri Sanguin.'],
+      ['Menantang dan punya tujuan yang jelas.', 'K', 'Kamu bersemangat saat ada target untuk dikejar. Itu ciri Koleris.'],
+      ['Tenang, dengan aturan dan struktur.', 'M', 'Kamu nyaman dengan hal yang teratur dan terukur. Itu ciri Melankolis.'],
+      ['Santai, berulang, dan tidak terburu-buru.', 'P', 'Kamu nyaman dengan ritme yang stabil. Itu ciri Plegmatis.']]],
+    ['Ketika jadwal berubah mendadak, kamu?', [
+      ['Senang, karena hari terasa lebih seru.', 'S', 'Kamu melihat perubahan sebagai peluang baru. Itu ciri Sanguin.'],
+      ['Langsung menyusun ulang rencana.', 'K', 'Kamu segera mengatur ulang langkah. Itu ciri Koleris.'],
+      ['Gelisah sampai jadwal baru jelas.', 'M', 'Kamu butuh kepastian dan urutan yang jelas. Itu ciri Melankolis.'],
+      ['Menerima apa adanya, asal tidak banyak diubah.', 'P', 'Kamu lebih nyaman dengan jadwal yang tidak sering berubah. Itu ciri Plegmatis.']]],
+    ['Pujian seperti apa yang paling berarti bagimu?', [
+      ['"Kamu hebat dan menyenangkan diajak kerja."', 'S', 'Kamu senang diakui dari sisi kehangatan dan semangat. Itu ciri Sanguin.'],
+      ['"Kamu berhasil mencapai targetmu."', 'K', 'Kamu menghargai pencapaian yang nyata. Itu ciri Koleris.'],
+      ['"Hasil kerjamu sangat teliti dan akurat."', 'M', 'Kamu menghargai kualitas yang sudah kamu usahakan. Itu ciri Melankolis.'],
+      ['"Kamu selalu bisa diandalkan dan tenang."', 'P', 'Kamu menghargai kepercayaan dan ketenangan. Itu ciri Plegmatis.']]],
+    ['Saat menulis laporan atau pesan penting, kamu?', [
+      ['Menulis cepat, lalu menambahkan contoh yang seru.', 'S', 'Kamu menulis dengan gaya yang hidup dan mudah dibaca. Itu ciri Sanguin.'],
+      ['Ringkas dan langsung ke inti.', 'K', 'Kamu ingin pesan tersampaikan tanpa basa-basi. Itu ciri Koleris.'],
+      ['Lengkap dengan data, catatan, dan sumber.', 'M', 'Kamu ingin tulisanmu bisa dipercaya dan diperiksa. Itu ciri Melankolis.'],
+      ['Mengikuti format yang sudah ada, pelan-pelan.', 'P', 'Kamu lebih nyaman dengan format yang sudah teruji. Itu ciri Plegmatis.']]],
+    ['Ketika temanmu sedang sedih, kamu?', [
+      ['Menghiburnya dengan cerita yang lucu.', 'S', 'Kamu menghibur dengan semangat dan kehangatan. Itu ciri Sanguin.'],
+      ['Memberi saran praktis untuk menyelesaikan masalahnya.', 'K', 'Kamu fokus pada solusi yang bisa langsung dilakukan. Itu ciri Koleris.'],
+      ['Mendengarkan dengan serius dan memahami perasaannya secara dalam.', 'M', 'Kamu peka dan ingin benar-benar mengerti. Itu ciri Melankolis.'],
+      ['Menemaninya dengan tenang tanpa banyak bicara.', 'P', 'Kamu memberi rasa aman dengan kehadiran yang tenang. Itu ciri Plegmatis.']]],
+    ['Dalam kelompok, kamu lebih sering?', [
+      ['Membuat orang tertawa.', 'S', 'Kamu menjadi pencair suasana. Itu ciri Sanguin.'],
+      ['Menentukan arah.', 'K', 'Kamu mengambil peran sebagai pengarah. Itu ciri Koleris.'],
+      ['Memastikan aturan dan data sudah benar.', 'M', 'Kamu menjaga ketepatan kelompok. Itu ciri Melankolis.'],
+      ['Menjaga kelompok tetap kompak.', 'P', 'Kamu menjaga hubungan antaranggota tetap baik. Itu ciri Plegmatis.']]],
+    ['Jika kamu bisa mengubah satu kebiasaan, kamu akan?', [
+      ['Lebih fokus dan konsisten.', 'S', 'Kamu ingin menjaga energi yang sudah kamu punya agar tidak buyar. Itu ciri Sanguin.'],
+      ['Lebih sabar mendengarkan orang lain.', 'K', 'Kamu ingin lebih tenang dalam proses. Itu ciri Koleris.'],
+      ['Lebih santai dan tidak terlalu perfeksionis.', 'M', 'Kamu ingin melepas tuntutan yang terlalu tinggi. Itu ciri Melankolis.'],
+      ['Lebih berani mengambil inisiatif.', 'P', 'Kamu ingin bergerak lebih cepat tanpa menunggu. Itu ciri Plegmatis.']]]
+  ];
+  var KODE_CEPAT = 'LANGSUNG';
+  var SIMPAN = 'tesKepribadian.v1';
+  var NAMA_LABEL = ['a', 'b', 'c', 'd'];
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tampil(id, ya) { $(id).classList.toggle('sembunyi', !ya); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('sembunyi'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('sembunyi'); }, 2200); }
+  function simpanJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ambilJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+
+  // Urutan pilihan diputar per soal supaya posisi jawaban tidak selalu sama.
+  // Kode tipe tetap, jadi penilaian tidak berubah.
+  function pilihanUrut(n) {
+    var o = SOAL[n][1], r = n % 4;
+    return o.slice(r).concat(o.slice(0, r));
+  }
+
+  // ---------- keadaan ----------
+  var jawab = new Array(SOAL.length).fill(null), i = 0;
+
+  function hitung() {
+    var skor = { S: 0, K: 0, M: 0, P: 0 };
+    jawab.forEach(function (k) { if (k) skor[k]++; });
+    var persen = {};
+    URUT_TIPE.forEach(function (k) { persen[k] = Math.round(skor[k] / SOAL.length * 100); });
+    var urut = URUT_TIPE.slice().sort(function (a, b) { return skor[b] - skor[a] || URUT_TIPE.indexOf(a) - URUT_TIPE.indexOf(b); });
+    var teratas = skor[urut[0]];
+    var seri = urut.filter(function (k) { return skor[k] === teratas; });
+    return { skor: skor, persen: persen, urut: urut, seri: seri };
+  }
+
+  // ---------- layar soal ----------
+  function tampilSoal() {
+    var s = SOAL[i];
+    $('infoSoal').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+    $('isiProgres').style.width = ((i + (jawab[i] == null ? 0 : 1)) / SOAL.length * 100) + '%';
+    $('teksSoal').textContent = s[0];
+    var box = $('opsi'); box.innerHTML = '';
+    pilihanUrut(i).forEach(function (pl, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = NAMA_LABEL[k] + ') ' + pl[0];
+      if (jawab[i] === pl[1]) b.className = 'pilih';
+      b.onclick = function () { jawab[i] = pl[1]; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); };
+      box.appendChild(b);
+    });
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').disabled = jawab[i] == null;
+    $('btnNext').textContent = i === SOAL.length - 1 ? 'Lihat hasil' : 'Berikutnya →';
+  }
+
+  function mulai(lanjut) {
+    if (!lanjut) { jawab = new Array(SOAL.length).fill(null); i = 0; }
+    tampil('mulai', false); tampil('hasil', false); tampil('soal', true);
+    tampilSoal();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnMulai').onclick = function () { mulai(false); };
+  $('btnPrev').onclick = function () { if (i > 0) { i--; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); } };
+  $('btnNext').onclick = function () {
+    if (jawab[i] == null) return;
+    if (i < SOAL.length - 1) { i++; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); }
+    else tampilHasil();
+  };
+
+  // kode cepat: isi jawaban acak lalu langsung ke hasil (untuk melihat tampilan hasil)
+  $('btnKode').onclick = function () {
+    if ($('kodeCepat').value.trim().toUpperCase() !== KODE_CEPAT) return toast('Kode tidak dikenal.');
+    jawab = SOAL.map(function () { return URUT_TIPE[Math.floor(Math.random() * 4)]; });
+    i = SOAL.length - 1;
+    simpanJSON(SIMPAN, { jawab: jawab, i: i });
+    tampilHasil();
+  };
+
+  // ---------- analisa per jawaban ----------
+  function tulisPenjelasan(n) {
+    var k = jawab[n];
+    var pl = SOAL[n][1].filter(function (x) { return x[1] === k; })[0];
+    return pl;
+  }
+
+  function tampilAnalisa() {
+    var html = '';
+    SOAL.forEach(function (s, n) {
+      var pl = tulisPenjelasan(n);
+      if (!pl) return;
+      var t = TIPE[pl[1]];
+      html += '<div class="analisa"><b>Soal ' + (n + 1) + '</b>' +
+        '<span class="lencana" style="background:' + t.warna + '">' + esc(t.nama) + '</span>' +
+        '<p class="mut" style="margin:6px 0 0">' + esc(s[0]) + '</p>' +
+        '<p class="pilihan">Kamu memilih: <b>' + esc(pl[0]) + '</b></p>' +
+        '<div class="catatan">' + esc(pl[2]) + '</div></div>';
+    });
+    $('analisa').innerHTML = html;
+  }
+
+  // ---------- layar hasil ----------
+  function tampilHasil() {
+    var h = hitung();
+    simpanJSON(SIMPAN + '.hasil', { skor: h.skor, waktu: Date.now() });
+    tampil('soal', false); tampil('hasil', true);
+
+    var utama = TIPE[h.urut[0]];
+    if (h.seri.length > 1) {
+      var namaSeri = h.seri.map(function (k) { return TIPE[k].nama; });
+      $('namaUtama').textContent = namaSeri.join(' & ');
+      $('ringkasUtama').textContent = 'Hasilmu seimbang. Kamu punya ciri dari beberapa tipe sekaligus, dan jawaban di bawah menunjukkan bagian mana yang paling kuat.';
+      $('pendampingTeks').textContent = '';
+    } else {
+      $('namaUtama').textContent = utama.nama;
+      $('ringkasUtama').textContent = utama.ringkas;
+      var kedua = h.urut[1];
+      $('pendampingTeks').textContent = h.skor[kedua] > 0 && h.skor[kedua] !== h.skor[h.urut[0]]
+        ? 'Tipe pendamping: ' + TIPE[kedua].nama + ' (' + h.persen[kedua] + '%)'
+        : '';
+    }
+
+    // bar per tipe
+    var daftar = '';
+    URUT_TIPE.forEach(function (k) {
+      var t = TIPE[k];
+      daftar += '<div class="tipe-baris"><div class="judul"><span>' + t.nama + '</span><span>' + h.skor[k] + ' dari ' + SOAL.length + ' jawaban · ' + h.persen[k] + '%</span></div>' +
+        '<div class="bar"><i style="width:' + h.persen[k] + '%;background:' + t.warna + '"></i></div></div>';
+    });
+    $('daftarTipe').innerHTML = daftar;
+
+    // detail tipe utama (atau semua yang seri)
+    var tampilkan = h.seri.length > 1 ? h.seri : [h.urut[0]];
+    $('detailUtama').innerHTML = tampilkan.map(function (k) {
+      var t = TIPE[k];
+      return '<h3 style="margin:12px 0 4px;color:' + t.warna + '">' + t.nama + '</h3>' +
+        '<p><b>Ciri-ciri:</b></p><ul class="tips">' + t.ciri.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        '<p><b>Kekuatanmu:</b> ' + esc(t.kuat) + '</p>' +
+        '<p><b>Yang perlu diperhatikan:</b> ' + esc(t.perlu) + '</p>' +
+        '<p><b>Tips praktis:</b></p><ul class="tips">' + t.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }).join('<hr style="border:0;border-top:1px solid var(--garis);margin:12px 0">');
+
+    tampilAnalisa();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnUlang').onclick = function () { if (confirm('Mulai tes dari awal? Jawaban sebelumnya akan dihapus.')) { localStorage.removeItem(SIMPAN); localStorage.removeItem(SIMPAN + '.hasil'); mulai(false); } };
+  $('btnSalin').onclick = function () {
+    var h = hitung();
+    var teks = 'Tes Kepribadian: ' + h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ') + '\n' +
+      URUT_TIPE.map(function (k) { return TIPE[k].nama + ': ' + h.persen[k] + '%'; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Hasil disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  };
+
+  // ---------- mulai ----------
+  var tersimpan = ambilJSON(SIMPAN);
+  if (tersimpan && tersimpan.jawab) {
+    jawab = tersimpan.jawab; i = Math.min(tersimpan.i || 0, SOAL.length - 1);
+    if (jawab.every(function (x) { return x != null; }) && ambilJSON(SIMPAN + '.hasil')) { tampilHasil(); }
+    else if (jawab.some(function (x) { return x != null; })) { mulai(true); }
+  }
+
+  // ---------- banner berganti (carousel) ----------
+  // Gambar banner memakai pasangan yang sama dengan kuis Amajing Labs lain.
+  var GH = 'https://amajing-grace-2026.github.io/';
+  var SLIDES = [
+    { gambar: 'ads/a.jpg', url: GH + 'Gamebalap/', nama: 'Neon Rush' },
+    { gambar: 'ads/b.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/c.jpg', url: GH + 'ti35-1ipi-t3en/', nama: 'Toko Komputer' },
+    { gambar: 'ads/d.jpg', url: GH + 'wm9d-83sq-y1cx/', nama: 'Amajing Defender' },
+    { gambar: 'ads/e.jpg', url: GH + '5gcx-64k1-i1w1/', nama: 'Ojek Hujan' },
+    { gambar: 'ads/f.jpg', url: GH + 'dunia-awal/', nama: 'Dunia Awal' },
+    { gambar: 'ads/g.jpg', url: GH + 'ul8v-ddod-vdh3/', nama: 'Warung Kopi Naik Kelas' },
+    { gambar: 'ads/h.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/i.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/j.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/k.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal (semua game)' }
+  ];
+  var JEDA_MS = 3000;
+  function buatCarousel(el) {
+    var track = document.createElement('div'); track.className = 'track';
+    var dots = document.createElement('div'); dots.className = 'dots';
+    SLIDES.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'slide'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s.nama);
+      var img = document.createElement('img'); img.src = s.gambar; img.alt = s.nama;
+      a.appendChild(img); track.appendChild(a);
+    });
+    SLIDES.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Banner ' + (k + 1) + ': ' + s.nama);
+      b.onclick = function () { pindah(k, false); jeda(); };
+      dots.appendChild(b);
+    });
+    el.appendChild(track); el.appendChild(dots);
+    var idx = 0, timer = null;
+    function lebar() { return track.clientWidth || 1; }
+    function tandai() { Array.prototype.forEach.call(dots.children, function (b, j) { b.classList.toggle('on', j === idx); }); }
+    function pindah(k, instan) {
+      idx = k;
+      track.scrollTo({ left: k * lebar(), behavior: instan ? 'auto' : 'smooth' });
+      tandai();
+    }
+    function nyalakan() {
+      timer = setInterval(function () {
+        var next = (idx + 1) % SLIDES.length;
+        pindah(next, next === 0);
+      }, JEDA_MS);
+    }
+    function jeda() { clearInterval(timer); nyalakan(); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / lebar());
+      if (k !== idx && k >= 0 && k < SLIDES.length) { idx = k; tandai(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', jeda, { passive: true });
+    tandai(); nyalakan();
+  }
+  buatCarousel($('kar1'));
+  buatCarousel($('kar2'));
+
+  // ---------- bagikan ----------
+  // Alamat halaman ini sendiri, jadi tidak perlu ditulis tetap di kode.
+  var URL_SITUS = location.href.split('#')[0];
+  var TEKS_SHARE = 'Coba "Tes Kepribadian" — 20 soal, tahu kamu Melankolis, Sanguin, Koleris, atau Plegmatis, dan ada penjelasan tiap jawaban. Coba juga yuk!';
+  function bagikan() {
+    if (navigator.share) {
+      navigator.share({ title: 'Tes Kepribadian', text: TEKS_SHARE, url: URL_SITUS }).catch(function () {});
+    } else {
+      salinLink();
+    }
+  }
+  function salinLink() {
+    var teks = TEKS_SHARE + ' ' + URL_SITUS;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Link dan teks disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  }
+  $('btnShare').onclick = bagikan;
+  $('btnSalinLink').onclick = salinLink;
+  $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKS_SHARE + ' ' + URL_SITUS);
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
