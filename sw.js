@@ -1,6 +1,6 @@
 // Service worker Tes Kepribadian — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'tes-kepribadian-v2';
+const CACHE = 'tes-kepribadian-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
